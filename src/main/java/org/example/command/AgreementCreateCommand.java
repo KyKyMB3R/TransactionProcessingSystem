@@ -8,7 +8,6 @@ import org.example.storage.ClientStorage;
 
 public class AgreementCreateCommand implements Command {
 
-
     public void validate(String[] args) {
         if (args.length != 2 || !args[0].equals("byClient")) {
             throw new IllegalArgumentException("Ошибка: используйте формат agreement create byClient <id>");
