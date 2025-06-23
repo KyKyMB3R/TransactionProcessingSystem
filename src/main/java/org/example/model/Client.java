@@ -8,12 +8,12 @@ public class Client {
     private static int counter = 1;
 
     private final int id;
-    private final String firstName;
-    private final String lastName;
+    private String firstName;
+    private String lastName;
     private final List<Agreement> agreements = new ArrayList<>();
 
-    public Client(String firstName, String lastName) {
-        this.id = counter++;
+    public Client(int id, String firstName, String lastName) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
     }
@@ -23,10 +23,30 @@ public class Client {
     }
 
     public String getFullName() {
-        return firstName + " " + lastName;
+        return  firstName + " " + lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
     public void addAgreement(Agreement agreement) {
         agreements.add(agreement);
+    }
+
+    public String getClientInfo() {
+        return "[" + id + "] " + firstName + " " + lastName; // + " Количество заключенных договоров:  " + getAgreements();
     }
 }
