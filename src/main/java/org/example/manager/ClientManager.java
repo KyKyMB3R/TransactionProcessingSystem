@@ -9,11 +9,13 @@ public class ClientManager {
     private int idCounter = 1;
 
 
-    public Client create(String first, String last) {
-        Client client = new Client(idCounter++, first, last);
+    public Client create(String first, String last, String patronymic) {
+        Client client = new Client(idCounter++, first, last, patronymic);
         store.put(client.getId(), client);
         return client;
     }
+
+    
 
 
     public boolean delete(int id) {

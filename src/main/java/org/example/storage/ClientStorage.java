@@ -1,6 +1,7 @@
 package org.example.storage;
 
 
+import org.example.manager.ClientManager;
 import org.example.model.Client;
 
 import java.util.HashMap;
@@ -15,5 +16,9 @@ public class ClientStorage {
 
     public static Client findById(int id) {
         return clients.get(id - 1);
+    }
+
+    public static ClientManager getManager() {
+        return null;
     }
 }

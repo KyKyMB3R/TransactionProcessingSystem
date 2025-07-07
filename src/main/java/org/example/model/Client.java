@@ -1,21 +1,20 @@
 package org.example.model;
 
-
-import java.util.ArrayList;
-import java.util.List;
-
 public class Client {
-    private static int counter = 1;
-
     private final int id;
-    private final String firstName;
-    private final String lastName;
-    private final List<Agreement> agreements = new ArrayList<>();
+    private String firstName;
+    private String lastName;
+    private String patronymic;
 
-    public Client(String firstName, String lastName) {
-        this.id = counter++;
+    public Client(int id, String firstName, String lastName) {
+        this(id, firstName, lastName, null);
+    }
+
+    public Client(int id, String firstName, String lastName, String patronymic) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.patronymic = patronymic;
     }
 
     public int getId() {
@@ -23,10 +22,21 @@ public class Client {
     }
 
     public String getFullName() {
-        return  firstName + " " + lastName;
+        if (patronymic != null && !patronymic.isBlank()) {
+            return firstName + " " + lastName + " " + patronymic;
+        }
+        return firstName + " " + lastName;
     }
 
-    public void addAgreement(Agreement agreement) {
-        agreements.add(agreement);
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setPatronymic(String patronymic) {
+        this.patronymic = patronymic;
     }
 }
