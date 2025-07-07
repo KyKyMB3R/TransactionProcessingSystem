@@ -15,9 +15,6 @@ public class ClientManager {
         return client;
     }
 
-    
-
-
     public boolean delete(int id) {
         return store.remove(id) != null;
     }
@@ -26,11 +23,12 @@ public class ClientManager {
         return store.get(id);
     }
 
-    public boolean edit(int id, String first, String last) {
+    public boolean edit(int id, String first, String last, String patronymic) {
         Client client = store.get(id);
         if (client == null) return false;
         if (first != null) client.setFirstName(first);
         if (last != null) client.setLastName(last);
+        if (patronymic != null) client.setPatronymic(patronymic);
         return true;
     }
 
