@@ -17,4 +17,5 @@ public class CommandRegistry {
     public boolean contains(String key) {
         return registry.containsKey(key);
     }
+
 }
