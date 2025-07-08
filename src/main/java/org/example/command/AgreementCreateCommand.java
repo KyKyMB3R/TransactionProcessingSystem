@@ -27,7 +27,6 @@ public class AgreementCreateCommand implements Command {
         int id = Integer.parseInt(args[1]);
         Client client = ClientStorage.findById(id);
         Agreement agreement = new Agreement(client);
-        client.addAgreement(agreement);
         AgreementStorage.save(agreement);
         System.out.println("Создан договор c id = " + agreement.getId() + " для клиента " + client.getFullName());
     }
