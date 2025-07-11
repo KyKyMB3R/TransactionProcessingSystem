@@ -2,8 +2,9 @@ package org.example.command;
 
 import org.example.core.CommandResult;
 import org.example.core.ErrorCode;
+import org.example.manager.ClientManager;
 import org.example.model.Client;
-import org.example.storage.ClientStorage;
+
 
 public class ClientDeleteCommand implements Command {
     @Override
@@ -14,12 +15,12 @@ public class ClientDeleteCommand implements Command {
 
         try {
             int id = Integer.parseInt(args[0]);
-            Client client = ClientStorage.findById(id);
+            Client client = ClientManager.findByID(id);
             if (client == null) {
                 return new CommandResult("Ошибка: клиент с ID " + id + " не найден", ErrorCode.CLIENT_NOT_FOUND);
             }
 
-            ClientStorage.delete(id);
+            ClientManager.delete(id);
             return new CommandResult("Клиент с ID " + id + " удалён", ErrorCode.OK);
 
         } catch (NumberFormatException e) {

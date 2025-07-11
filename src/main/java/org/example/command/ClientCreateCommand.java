@@ -2,8 +2,8 @@ package org.example.command;
 
 import org.example.core.CommandResult;
 import org.example.core.ErrorCode;
+import org.example.manager.ClientManager;
 import org.example.model.Client;
-import org.example.storage.ClientStorage;
 
 public class ClientCreateCommand implements Command {
 
@@ -18,7 +18,7 @@ public class ClientCreateCommand implements Command {
         String firstName = args[0];
         String lastName = args[1];
         String patronymic = args.length == 3 ? args[2] : null;
-        Client client = ClientStorage.getManager().create(firstName, lastName, patronymic);
+        Client client = ClientManager.create(firstName, lastName, patronymic);
 
         return new CommandResult(
                 "Создан клиент с id = " + client.getId() + ", " + client.getFullName(),

@@ -2,35 +2,46 @@ package org.example.command;
 
 import org.example.core.CommandResult;
 import org.example.core.ErrorCode;
+import org.example.manager.ClientManager;
 import org.example.model.Client;
-import org.example.storage.ClientStorage;
 
 import java.util.ArrayList;
 
 public class ClientEditCommand implements Command {
+    String first;
+    String last;
+    String patronymic;
+    int id;
 
     @Override
     public CommandResult run(String[] args) {
-        if (args.length <= 2 || args.length > 3) {
-            return new CommandResult("Ошибка: Введите ID, имя и фамилию",
+        if (args.length < 3 || args.length > 4) {
+            return new CommandResult("Ошибка: Введите ID, имя, фамилию (и, возможно, отчество)",
                     ErrorCode.ARG_COUNT_MISMATCH);
         }
+
         try {
-            int id = Integer.parseInt(args[0]);
-            ArrayList<String> editedArgs = new ArrayList<>();
-            editedArgs.add(String.valueOf(args[1]));
-            editedArgs.add(String.valueOf(args[2]));
-            Client client = ClientStorage.findById(id);
+            id = Integer.parseInt(args[0]);
+
+            Client client = ClientManager.findByID(id);
             if (client == null) {
                 return new CommandResult("Ошибка: клиент с ID " + id + " не найден",
                         ErrorCode.CLIENT_NOT_FOUND);
             }
-            ClientStorage.edit(id, editedArgs);
 
-            return new CommandResult(
-                    "Имя и фамилия клиента " + id + "изменены на " + editedArgs.get(0) + " " + editedArgs.get(1),
-                    ErrorCode.OK
-            );
+            first = args[1];
+            last = args[2];
+            patronymic = (args.length == 4) ? args[3] : null;
+
+            ClientManager.edit(id, first, last, patronymic);
+
+            String message = "Клиент с ID " + id + " изменён: " + first + " " + last;
+            if (patronymic != null) {
+                message += " " + patronymic;
+            }
+
+            return new CommandResult(message, ErrorCode.OK);
+
         } catch (NumberFormatException e) {
             return new CommandResult("Ошибка: ID должно быть числом", ErrorCode.BAD_ARGUMENT);
         }
