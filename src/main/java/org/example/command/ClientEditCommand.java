@@ -35,7 +35,7 @@ public class ClientEditCommand implements Command {
 
             ClientManager.edit(id, first, last, patronymic);
 
-            String message = "Клиент с ID " + id + " изменён: " + first + " " + last;
+            String message = "Клиент с ID " + id + " изменён на: " + first + " " + last;
             if (patronymic != null) {
                 message += " " + patronymic;
             }

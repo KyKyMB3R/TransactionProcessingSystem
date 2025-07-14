@@ -21,7 +21,7 @@ public class ClientCreateCommand implements Command {
         Client client = ClientManager.create(firstName, lastName, patronymic);
 
         return new CommandResult(
-                "Создан клиент с id = " + client.getId() + ", " + client.getFullName(),
+                "Создан клиент с ID: " + client.getId() + " " + client.getFullName(),
                 ErrorCode.OK);
     }
 }

@@ -15,6 +15,11 @@ public class ClientManager {
         return client;
     }
 
+    public static void clear() {
+        store.clear();
+        idCounter = 1;
+    }
+
     public static boolean delete(int id) {
         return store.remove(id) != null;
     }
@@ -32,7 +37,7 @@ public class ClientManager {
         return true;
     }
 
-    public List<Client> getAll() {
+    public static List<Client> getAll() {
         return store.values()
                 .stream()
                 .sorted(Comparator.comparingInt(Client::getId))
