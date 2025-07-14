@@ -5,25 +5,30 @@ import org.example.model.Client;
 import java.util.*;
 
 public class ClientManager {
-    private final Map<Integer, Client> store = new HashMap<>();
-    private int idCounter = 1;
+    private static final Map<Integer, Client> store = new HashMap<>();
+    private static int idCounter = 1;
 
 
-    public Client create(String first, String last, String patronymic) {
+    public static Client create(String first, String last, String patronymic) {
         Client client = new Client(idCounter++, first, last, patronymic);
         store.put(client.getId(), client);
         return client;
     }
 
-    public boolean delete(int id) {
+    public static void clear() {
+        store.clear();
+        idCounter = 1;
+    }
+
+    public static boolean delete(int id) {
         return store.remove(id) != null;
     }
 
-    public Client find(int id) {
+    public static Client findByID(int id) {
         return store.get(id);
     }
 
-    public boolean edit(int id, String first, String last, String patronymic) {
+    public static boolean edit(int id, String first, String last, String patronymic) {
         Client client = store.get(id);
         if (client == null) return false;
         if (first != null) client.setFirstName(first);
@@ -32,7 +37,7 @@ public class ClientManager {
         return true;
     }
 
-    public List<Client> getAll() {
+    public static List<Client> getAll() {
         return store.values()
                 .stream()
                 .sorted(Comparator.comparingInt(Client::getId))

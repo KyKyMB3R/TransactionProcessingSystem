@@ -1,6 +1,7 @@
 package org.example.model;
 
 public class Client {
+
     private final int id;
     private String firstName;
     private String lastName;
@@ -26,6 +27,18 @@ public class Client {
             return firstName + " " + lastName + " " + patronymic;
         }
         return firstName + " " + lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getPatronymic() {
+        return patronymic;
     }
 
     public void setFirstName(String firstName) {

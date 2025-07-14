@@ -1,10 +1,11 @@
 package org.example.command;
 
 import org.example.core.CommandResult;
+import org.example.manager.ClientManager;
 import org.example.model.Agreement;
 import org.example.model.Client;
 import org.example.storage.AgreementStorage;
-import org.example.storage.ClientStorage;
+
 
 public class AgreementCreateCommand implements Command {
 
@@ -15,7 +16,7 @@ public class AgreementCreateCommand implements Command {
         }
         try {
             int id = Integer.parseInt(args[1]);
-            if (ClientStorage.findById(id) == null) {
+            if (ClientManager.findByID(id) == null) {
                 throw new IllegalArgumentException("Ошибка: клиент с id " + id + " не найден.");
             }
         } catch (NumberFormatException e) {
@@ -25,7 +26,7 @@ public class AgreementCreateCommand implements Command {
 
     public void execute(String[] args) {
         int id = Integer.parseInt(args[1]);
-        Client client = ClientStorage.findById(id);
+        Client client = ClientManager.findByID(id);
         Agreement agreement = new Agreement(client);
         AgreementStorage.save(agreement);
         System.out.println("Создан договор c id = " + agreement.getId() + " для клиента " + client.getFullName());
