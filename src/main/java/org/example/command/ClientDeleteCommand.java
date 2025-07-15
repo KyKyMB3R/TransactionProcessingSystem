@@ -15,12 +15,12 @@ public class ClientDeleteCommand implements Command {
 
         try {
             int id = Integer.parseInt(args[0]);
-            Client client = ClientManager.findByID(id);
+            Client client = ClientManager.findClientByID(id);
             if (client == null) {
                 return new CommandResult("Ошибка: клиент с ID " + id + " не найден", ErrorCode.CLIENT_NOT_FOUND);
             }
 
-            ClientManager.delete(id);
+            ClientManager.deleteClient(id);
             return new CommandResult("Клиент с ID " + id + " удалён", ErrorCode.OK);
 
         } catch (NumberFormatException e) {
