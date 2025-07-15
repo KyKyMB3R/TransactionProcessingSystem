@@ -1,21 +1,38 @@
 package org.example.model;
 
 public class Agreement {
-    private static int counter = 1;
 
     private final int id;
-    private final Client client;
+    private final int clientID;
+    private int balance;
 
-    public Agreement(Client client) {
-        this.id = counter++;
-        this.client = client;
+    public Agreement(int id, int clientID) {
+        this.id = id;
+        this.clientID = clientID;
+        balance = 0;
+    }
+
+    public int getAgreementID() {
+        return id;
+    }
+
+    public int getClientID() {
+        return clientID;
     }
 
     public int getId() {
         return id;
     }
 
-    public Client getClient() {
-        return client;
+    public int getBalance() {
+        return balance;
+    }
+
+    public void setBalance(int balance) {
+        this.balance = balance;
+    }
+
+    public String getAllInfo() {
+        return "Договор клиента ID: " + clientID + ". Баланс: " + balance;
     }
 }

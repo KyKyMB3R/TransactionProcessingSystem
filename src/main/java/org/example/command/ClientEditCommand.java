@@ -5,8 +5,6 @@ import org.example.core.ErrorCode;
 import org.example.manager.ClientManager;
 import org.example.model.Client;
 
-import java.util.ArrayList;
-
 public class ClientEditCommand implements Command {
     String first;
     String last;
@@ -23,7 +21,7 @@ public class ClientEditCommand implements Command {
         try {
             id = Integer.parseInt(args[0]);
 
-            Client client = ClientManager.findByID(id);
+            Client client = ClientManager.findClientByID(id);
             if (client == null) {
                 return new CommandResult("Ошибка: клиент с ID " + id + " не найден",
                         ErrorCode.CLIENT_NOT_FOUND);

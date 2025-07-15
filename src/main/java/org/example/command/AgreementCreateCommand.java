@@ -16,7 +16,7 @@ public class AgreementCreateCommand implements Command {
         }
         try {
             int id = Integer.parseInt(args[1]);
-            if (ClientManager.findByID(id) == null) {
+            if (ClientManager.findClientByID(id) == null) {
                 throw new IllegalArgumentException("Ошибка: клиент с id " + id + " не найден.");
             }
         } catch (NumberFormatException e) {
@@ -26,7 +26,7 @@ public class AgreementCreateCommand implements Command {
 
     public void execute(String[] args) {
         int id = Integer.parseInt(args[1]);
-        Client client = ClientManager.findByID(id);
+        Client client = ClientManager.findClientByID(id);
         Agreement agreement = new Agreement(client);
         AgreementStorage.save(agreement);
         System.out.println("Создан договор c id = " + agreement.getId() + " для клиента " + client.getFullName());

@@ -18,7 +18,7 @@ public class ClientCreateCommand implements Command {
         String firstName = args[0];
         String lastName = args[1];
         String patronymic = args.length == 3 ? args[2] : null;
-        Client client = ClientManager.create(firstName, lastName, patronymic);
+        Client client = ClientManager.createClient(firstName, lastName, patronymic);
 
         return new CommandResult(
                 "Создан клиент с ID: " + client.getId() + " " + client.getFullName(),
