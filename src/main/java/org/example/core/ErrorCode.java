@@ -6,7 +6,9 @@ public enum ErrorCode {
     UNKNOWN_COMMAND(1),
     ARG_COUNT_MISMATCH(2),
     BAD_ARGUMENT(3),
-    CLIENT_NOT_FOUND(4);
+    CLIENT_NOT_FOUND(4),
+    AGREEMENT_NOT_FOUND(5),
+    BALANCE_IS_EMPTY(6);
 
     private final int code;
 

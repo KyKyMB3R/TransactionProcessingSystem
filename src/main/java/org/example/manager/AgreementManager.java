@@ -3,6 +3,7 @@ package org.example.manager;
 import org.example.model.Agreement;
 import org.example.model.Client;
 
+import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -12,8 +13,8 @@ public class AgreementManager {
     private static final Map<Integer, Agreement> agreementStore = new HashMap<>();
     private static int idCounterAgreement = 1;
 
-    public static Agreement createAgreement(Client client) {
-        Agreement agreement = new Agreement(idCounterAgreement++, client.getId());
+    public static Agreement createAgreement(int clientID) {
+        Agreement agreement = new Agreement(idCounterAgreement++, clientID);
         agreementStore.put(agreement.getId(), agreement);
         return agreement;
     }
@@ -32,8 +33,12 @@ public class AgreementManager {
                 .sorted(Comparator.comparingInt(Agreement::getId))
                 .toList();
     }
+    public static void clear() {
+        agreementStore.clear();
+        idCounterAgreement = 1;
+    }
 
-    public static void editBalance(int id, int balance) {
+    public static void editBalance(int id, BigDecimal balance) {
         agreementStore.get(id).setBalance(balance);
     }
 }

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TestCommands {
+public class TestClientCommands {
     private static CommandRegistry registry;
     private ClientManager info;
     String name1 = "Попугай";
