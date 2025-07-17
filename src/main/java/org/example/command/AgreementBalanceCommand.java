@@ -7,7 +7,7 @@ import org.example.model.Agreement;
 
 import java.math.BigDecimal;
 
-public class AgreementBalanceCommand implements Command{
+public class AgreementBalanceCommand implements Command {
     @Override
     public CommandResult run(String[] args) {
         if (args.length != 3) {
@@ -17,12 +17,13 @@ public class AgreementBalanceCommand implements Command{
         }
 
         try {
-            return EditBalance(args);
+            return editBalance(args);
         } catch (NumberFormatException e) {
             return new CommandResult("Ошибка: ID и <value> должны быть числом", ErrorCode.BAD_ARGUMENT);
         }
     }
-    public CommandResult EditBalance(String... args) {
+
+    private CommandResult editBalance(String... args) {
         Agreement agreement = AgreementManager.findAgreementByID(Integer.parseInt(args[0]));
         if (agreement == null) {
             return new CommandResult("Договора с таким ID не существует", ErrorCode.AGREEMENT_NOT_FOUND);
