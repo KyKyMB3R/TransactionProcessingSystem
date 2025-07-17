@@ -1,19 +1,17 @@
 package org.example.model;
 
+import java.math.BigDecimal;
+
 public class Agreement {
 
     private final int id;
     private final int clientID;
-    private int balance;
+    private BigDecimal balance;
 
     public Agreement(int id, int clientID) {
         this.id = id;
         this.clientID = clientID;
-        balance = 0;
-    }
-
-    public int getAgreementID() {
-        return id;
+        balance = BigDecimal.ZERO;
     }
 
     public int getClientID() {
@@ -24,11 +22,11 @@ public class Agreement {
         return id;
     }
 
-    public int getBalance() {
+    public BigDecimal getBalance() {
         return balance;
     }
 
-    public void setBalance(int balance) {
+    public void setBalance(BigDecimal balance) {
         this.balance = balance;
     }
 
