@@ -2,6 +2,7 @@ import org.example.command.*;
 import org.example.core.CommandResult;
 import org.example.core.ErrorCode;
 import org.example.manager.ClientManager;
+import org.example.model.Client;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,7 @@ public class TestClientCommands {
     Command commandDelete;
     Command commandEdit;
     Command commandList;
+    Command commandAgreementRegister;
 
     @BeforeEach
     void setUp() {
@@ -32,6 +34,8 @@ public class TestClientCommands {
         commandEdit = registry.get("client edit");
         registry.register("client list", new ClientListCommand());
         commandList = registry.get("client list");
+        registry.register("agreement create", new AgreementCreateCommand());
+        commandAgreementRegister = registry.get("agreement create");
     }
 
 
@@ -65,6 +69,16 @@ public class TestClientCommands {
     void DeleteClientCommandARG_COUNT_MISMATCH() {
         commandRegister.run(new String[]{name1, lastName1, patronymic1});
         assertEquals(ErrorCode.ARG_COUNT_MISMATCH, commandDelete.run(new String[]{"1", "Petya"}).getCode());
+    }
+
+    @Test
+    void DeleteClientCommandARG_COUNT_MISMATCHClientHasAgreement() {
+        commandRegister.run(new String[]{name1, lastName1, patronymic1});
+        commandAgreementRegister.run(new String[] {"1"});
+        assertEquals(ErrorCode.ARG_COUNT_MISMATCH, commandDelete.run(new String[]{"1"}).getCode());
+        System.out.println(commandDelete.run(new String[]{"1"}).getMessage());
+        assertTrue(commandDelete.run(new String[]{"1"}).getMessage().equals(
+                "Ошибка: у банка с клиентом ID: 1 подписан договор ID: 1 Удаление отклонено"));
     }
 
     @Test

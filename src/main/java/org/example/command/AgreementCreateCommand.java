@@ -3,7 +3,9 @@ package org.example.command;
 import org.example.core.CommandResult;
 import org.example.core.ErrorCode;
 import org.example.manager.AgreementManager;
+import org.example.manager.ClientManager;
 import org.example.model.Agreement;
+import org.example.model.Client;
 
 
 public class AgreementCreateCommand implements Command {
@@ -16,7 +18,14 @@ public class AgreementCreateCommand implements Command {
         }
 
         try {
-            Agreement agreement = AgreementManager.createAgreement(Integer.parseInt(args[0]));
+            int id = Integer.parseInt(args[0]);
+            Client client = ClientManager.findClientByID(id);
+            if(client.hasAgreement()) {
+                return new CommandResult(
+                        "Ошибка: у клиента ID: " + id + " уже есть договор ID: " + AgreementManager.findAgreementByClientID(id),
+                        ErrorCode.OK);
+            }
+            Agreement agreement = AgreementManager.createAgreement(id);
             return new CommandResult(
                     "Создан договор с ID: " + agreement.getId() + " для клиента с ID: " + args[0],
                     ErrorCode.OK);

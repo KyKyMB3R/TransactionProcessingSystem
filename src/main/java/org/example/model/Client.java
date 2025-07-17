@@ -6,6 +6,7 @@ public class Client {
     private String firstName;
     private String lastName;
     private String patronymic;
+    private boolean agreementCreated;
 
     public Client(int id, String firstName, String lastName) {
         this(id, firstName, lastName, null);
@@ -16,7 +17,18 @@ public class Client {
         this.firstName = firstName;
         this.lastName = lastName;
         this.patronymic = patronymic;
+        agreementCreated = false;
     }
+
+    public void isAgreementCreated() {
+        agreementCreated = true;
+    }
+
+    public boolean hasAgreement() {
+        return agreementCreated;
+    }
+
+
 
     public int getId() {
         return id;
