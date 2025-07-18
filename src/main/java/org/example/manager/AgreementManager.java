@@ -1,9 +1,7 @@
 package org.example.manager;
 
 import org.example.model.Agreement;
-import org.example.model.Client;
 
-import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -16,12 +14,12 @@ public class AgreementManager {
     public static Agreement createAgreement(int clientID) {
         Agreement agreement = new Agreement(idCounterAgreement++, clientID);
         agreementStore.put(agreement.getId(), agreement);
-        ClientManager.findClientByID(clientID).isAgreementCreated();
+        ClientManager.findClientByID(clientID).agreementCreated();
         return agreement;
     }
 
 
-    public static Agreement tryFindAgreementByClientId(int id) {
+    public static Agreement findAgreementById(int id) {
         return agreementStore.get(id);
     }
 

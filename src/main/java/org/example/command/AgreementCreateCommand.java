@@ -23,7 +23,7 @@ public class AgreementCreateCommand implements Command {
             if(client.hasAgreement()) {
                 return new CommandResult(
                         "Ошибка: у клиента ID: " + id + " уже есть договор ID: " + AgreementManager.findAgreementByClientID(id),
-                        ErrorCode.OK);
+                        ErrorCode.HAS_AGREEMENT);
             }
             Agreement agreement = AgreementManager.createAgreement(id);
             return new CommandResult(

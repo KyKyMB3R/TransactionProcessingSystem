@@ -22,7 +22,7 @@ public class ClientDeleteCommand implements Command {
             }
             if(client.hasAgreement()) {
                 return new CommandResult("Ошибка: у банка с клиентом ID: " + id + " подписан договор ID: "
-                        + AgreementManager.findAgreementByClientID(id) + " Удаление отклонено", ErrorCode.ARG_COUNT_MISMATCH);
+                        + AgreementManager.findAgreementByClientID(id) + " Удаление отклонено", ErrorCode.HAS_AGREEMENT);
             }
             ClientManager.deleteClient(id);
             return new CommandResult("Клиент с ID " + id + " удалён", ErrorCode.OK);

@@ -20,15 +20,13 @@ public class Client {
         agreementCreated = false;
     }
 
-    public void isAgreementCreated() {
+    public void agreementCreated() {
         agreementCreated = true;
     }
 
     public boolean hasAgreement() {
         return agreementCreated;
     }
-
-
 
     public int getId() {
         return id;

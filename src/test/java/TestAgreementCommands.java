@@ -26,6 +26,7 @@ public class TestAgreementCommands {
     void setUp() {
         registry = new CommandRegistry();
         AgreementManager.clear();
+        ClientManager.clear();
         registry.register("client create", new ClientCreateCommand());
         commandClientRegister = registry.get("client create");
         registry.register("agreement create", new AgreementCreateCommand());
@@ -46,10 +47,11 @@ public class TestAgreementCommands {
     @Test
     void TestAgreementCreateCommandOKClientHasAgreement() {
         commandClientRegister.run(new String[]{name1, lastName1, patronymic1});
-        assertEquals(ErrorCode.OK, commandAgreementRegister.run(new String[]{"1"}).getCode());
-        System.out.println(commandAgreementRegister.run(new String[]{"1"}).getMessage());
+        commandAgreementRegister.run(new String[]{"1"});
+        assertEquals(ErrorCode.HAS_AGREEMENT, commandAgreementRegister.run(new String[]{"1"}).getCode());
         assertTrue(commandAgreementRegister.run(new String[]{"1"}).getMessage().equals(
                 "Ошибка: у клиента ID: 1 уже есть договор ID: 1"));
+
     }
 
     @Test
