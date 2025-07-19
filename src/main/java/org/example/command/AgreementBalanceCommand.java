@@ -24,7 +24,7 @@ public class AgreementBalanceCommand implements Command {
     }
 
     private CommandResult editBalance(String... args) {
-        Agreement agreement = AgreementManager.findAgreementByID(Integer.parseInt(args[0]));
+        Agreement agreement = AgreementManager.findAgreementById(Integer.parseInt(args[0]));
         if (agreement == null) {
             return new CommandResult("Договора с таким ID не существует", ErrorCode.AGREEMENT_NOT_FOUND);
         }

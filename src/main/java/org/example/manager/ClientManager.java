@@ -7,7 +7,6 @@ import java.util.*;
 
 public class ClientManager {
     private static final Map<Integer, Client> clientStore = new HashMap<>();
-
     private static int idCounterClient = 1;
 
 

@@ -8,7 +8,8 @@ public enum ErrorCode {
     BAD_ARGUMENT(3),
     CLIENT_NOT_FOUND(4),
     AGREEMENT_NOT_FOUND(5),
-    BALANCE_IS_EMPTY(6);
+    BALANCE_IS_EMPTY(6),
+    HAS_AGREEMENT(7);
 
     private final int code;
 
