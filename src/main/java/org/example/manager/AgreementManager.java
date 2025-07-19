@@ -33,6 +33,7 @@ public class AgreementManager {
                 .sorted(Comparator.comparingInt(Agreement::getId))
                 .toList();
     }
+
     public static void clear() {
         agreementStore.clear();
         idCounterAgreement = 1;
