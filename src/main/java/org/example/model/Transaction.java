@@ -1,32 +1,29 @@
 package org.example.model;
 
-import org.example.core.TransactionCode;
+import org.example.core.TransactionDirectionCode;
+import org.example.core.TransactionStatusCode;
+import org.example.core.TransactionTypeCode;
 
 import java.math.BigDecimal;
 
 public class Transaction {
-    private final int idOperation;
-    private int idLastOperation;
+    private final int operationId;
     private final BigDecimal transactionAmount;
-    private final TransactionCode direction;
-    private final TransactionCode status;
-    private final TransactionCode type;
+    private final TransactionDirectionCode direction;
+    private final TransactionStatusCode status;
+    private final TransactionTypeCode type;
     private final Agreement originatorAgreement;
     private final Agreement receiverAgreement;
 
-    public Transaction(int idOperation, TransactionCode direction, TransactionCode type, Agreement originatorAgreement,
+    public Transaction(int idOperation, TransactionDirectionCode direction, TransactionTypeCode type, Agreement originatorAgreement,
                        Agreement receiverAgreement, BigDecimal transactionAmount) {
-        this.idOperation = idOperation;
+        this.operationId = idOperation;
         this.direction = direction;
         this.type = type;
         this.originatorAgreement = originatorAgreement;
         this.receiverAgreement = receiverAgreement;
         this.transactionAmount = transactionAmount;
-        status = TransactionCode.STATUS_NEW;
-    }
-
-    public void setIdLastOperation(int idLastOperation) {
-        this.idLastOperation = idLastOperation;
+        status = TransactionStatusCode.STATUS_NEW;
     }
 
     public Agreement getReceiverAgreement() {
@@ -37,15 +34,15 @@ public class Transaction {
         return originatorAgreement;
     }
 
-    public TransactionCode getType() {
+    public TransactionTypeCode getType() {
         return type;
     }
 
-    public TransactionCode getStatus() {
+    public TransactionStatusCode getStatus() {
         return status;
     }
 
-    public TransactionCode getDirection() {
+    public TransactionDirectionCode getDirection() {
         return direction;
     }
 
@@ -53,11 +50,7 @@ public class Transaction {
         return transactionAmount;
     }
 
-    public int getIdLastOperation() {
-        return idLastOperation;
-    }
-
-    public int getIdOperation() {
-        return idOperation;
+    public int getOperationId() {
+        return operationId;
     }
 }
