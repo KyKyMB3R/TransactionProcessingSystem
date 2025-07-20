@@ -1,8 +1,8 @@
 package org.example.core;
 
 public enum TransactionTypeCode {
-    TYPE_CREDIT(1),
-    TYPE_DEBIT(2);
+    CREDIT(1),
+    DEBIT(2);
 
     private final int code;
 

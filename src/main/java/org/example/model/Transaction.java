@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 
 public class Transaction {
     private final int operationId;
+    private int lastOperationId = 1;
     private final BigDecimal transactionAmount;
     private final TransactionDirectionCode direction;
     private final TransactionStatusCode status;
@@ -23,7 +24,10 @@ public class Transaction {
         this.originatorAgreement = originatorAgreement;
         this.receiverAgreement = receiverAgreement;
         this.transactionAmount = transactionAmount;
-        status = TransactionStatusCode.STATUS_NEW;
+        status = TransactionStatusCode.NEW;
+        if(lastOperationId < operationId) {
+            lastOperationId = operationId;
+        }
     }
 
     public Agreement getReceiverAgreement() {

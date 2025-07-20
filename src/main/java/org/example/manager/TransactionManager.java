@@ -13,8 +13,8 @@ import java.util.Map;
 
 public class TransactionManager {
     private static final Map<Integer, Transaction> transactionStore = new HashMap<>();
-    private static int idCounterTransaction = 1;
-    private static int idLastOperation = 0;
+    private static int сounterTransactionId = 1;
+
 
     public static Transaction createTransaction(TransactionDirectionCode direction, TransactionTypeCode type, Agreement originatorAgreement,
                                                 Agreement receiverAgreement, BigDecimal transactionAmount) {
@@ -22,18 +22,9 @@ public class TransactionManager {
             throw new IllegalArgumentException("Transaction amount must be positive");
         }
         Transaction transaction = new Transaction(
-                idCounterTransaction++, direction, type, originatorAgreement, receiverAgreement, transactionAmount);
+                сounterTransactionId++, direction, type, originatorAgreement, receiverAgreement, transactionAmount);
         transactionStore.put(transaction.getOperationId(), transaction);
-        idLastOperation = transaction.getOperationId();
         return transaction;
-    }
-
-    public static int getIdLastOperation() {
-        return idLastOperation;
-    }
-
-    public static void setIdLastOperation(int idLastOperation) {
-        TransactionManager.idLastOperation = idLastOperation;
     }
 
     public static List<Transaction> getAll() {
@@ -45,7 +36,7 @@ public class TransactionManager {
 
     public static void clear() {
         transactionStore.clear();
-        idCounterTransaction = 1;
+        сounterTransactionId = 1;
     }
 }
 
