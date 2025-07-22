@@ -1,6 +1,6 @@
 package org.example.command;
 
-import org.example.core.CommandResult;
+import org.example.core.Result;
 import org.example.core.ErrorCode;
 import org.example.manager.ClientManager;
 import org.example.model.Client;
@@ -12,9 +12,9 @@ public class ClientEditCommand implements Command {
     int id;
 
     @Override
-    public CommandResult run(String[] args) {
+    public Result run(String[] args) {
         if (args.length < 3 || args.length > 4) {
-            return new CommandResult("Ошибка: Введите ID, имя, фамилию (и, возможно, отчество)",
+            return new Result("Ошибка: Введите ID, имя, фамилию (и, возможно, отчество)",
                     ErrorCode.ARG_COUNT_MISMATCH);
         }
 
@@ -23,7 +23,7 @@ public class ClientEditCommand implements Command {
 
             Client client = ClientManager.findClientByID(id);
             if (client == null) {
-                return new CommandResult("Ошибка: клиент с ID " + id + " не найден",
+                return new Result("Ошибка: клиент с ID " + id + " не найден",
                         ErrorCode.CLIENT_NOT_FOUND);
             }
 
@@ -38,10 +38,10 @@ public class ClientEditCommand implements Command {
                 message += " " + patronymic;
             }
 
-            return new CommandResult(message, ErrorCode.OK);
+            return new Result(message, ErrorCode.OK);
 
         } catch (NumberFormatException e) {
-            return new CommandResult("Ошибка: ID должно быть числом", ErrorCode.BAD_ARGUMENT);
+            return new Result("Ошибка: ID должно быть числом", ErrorCode.BAD_ARGUMENT);
         }
     }
 }

@@ -1,9 +1,8 @@
 import org.example.command.*;
-import org.example.core.CommandResult;
+import org.example.core.Result;
 import org.example.core.ErrorCode;
 import org.example.manager.AgreementManager;
 import org.example.manager.ClientManager;
-import org.example.model.Client;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -43,8 +42,8 @@ public class TestClientCommands {
 
     @Test
     void CreateCommandOK() {
-        CommandResult result1 = commandRegister.run(new String[]{name1, lastName1, patronymic1});
-        CommandResult result2 = commandRegister.run(new String[]{name2, lastName2});
+        Result result1 = commandRegister.run(new String[]{name1, lastName1, patronymic1});
+        Result result2 = commandRegister.run(new String[]{name2, lastName2});
 
         assertTrue(result1.getMessage().equals("Создан клиент с ID: " + ClientManager.findClientByID(1).getId() + " " +
                 ClientManager.findClientByID(1).getFullName()));
@@ -76,7 +75,7 @@ public class TestClientCommands {
     @Test
     void DeleteClientCommandHasAgreement() {
         commandRegister.run(new String[]{name1, lastName1, patronymic1});
-        commandAgreementRegister.run(new String[] {"1"});
+        commandAgreementRegister.run(new String[]{"1"});
         assertEquals(ErrorCode.HAS_AGREEMENT, commandDelete.run(new String[]{"1"}).getCode());
         assertTrue(commandDelete.run(new String[]{"1"}).getMessage().equals(
                 "Ошибка: у банка с клиентом ID: 1 подписан договор ID: 1 Удаление отклонено"));

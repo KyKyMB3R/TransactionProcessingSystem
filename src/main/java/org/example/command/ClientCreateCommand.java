@@ -1,6 +1,6 @@
 package org.example.command;
 
-import org.example.core.CommandResult;
+import org.example.core.Result;
 import org.example.core.ErrorCode;
 import org.example.manager.ClientManager;
 import org.example.model.Client;
@@ -8,9 +8,9 @@ import org.example.model.Client;
 public class ClientCreateCommand implements Command {
 
     @Override
-    public CommandResult run(String[] args) {
+    public Result run(String[] args) {
         if (args.length != 2 && args.length != 3) {
-            return new CommandResult(
+            return new Result(
                     "Ошибка: нужно ввести имя и фамилию (и, опционально, отчество).",
                     ErrorCode.ARG_COUNT_MISMATCH);
         }
@@ -20,7 +20,7 @@ public class ClientCreateCommand implements Command {
         String patronymic = args.length == 3 ? args[2] : null;
         Client client = ClientManager.createClient(firstName, lastName, patronymic);
 
-        return new CommandResult(
+        return new Result(
                 "Создан клиент с ID: " + client.getId() + " " + client.getFullName(),
                 ErrorCode.OK);
     }

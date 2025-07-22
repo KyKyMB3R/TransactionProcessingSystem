@@ -9,7 +9,9 @@ public enum ErrorCode {
     CLIENT_NOT_FOUND(4),
     AGREEMENT_NOT_FOUND(5),
     BALANCE_IS_EMPTY(6),
-    HAS_AGREEMENT(7);
+    HAS_AGREEMENT(7),
+    TRANSACTION_NOT_FOUND(8),
+    BALANCE_TOO_LOW(9);
 
     private final int code;
 
