@@ -9,7 +9,7 @@ import org.example.model.Transaction;
 
 import java.math.BigDecimal;
 
-public class ProcessingTransactions {
+public class OriginalTransactionProcessor {
     public Result processingTransactions(int transactionID) {
         if (TransactionManager.findTransactionByID(transactionID) == null) {
             return new Result("Ошибка: транзакции с ID: " + transactionID + " не существует",
@@ -36,7 +36,7 @@ public class ProcessingTransactions {
                                 ErrorCode.BALANCE_TOO_LOW);
                     }
                 }
-                ProcessingOriginalTransaction.processing(transaction);
+                process(transaction);
                 if (receiverBalance != TransactionManager.findTransactionByID(transactionID).getReceiverAgreement()
                         .getBalance() && originatorBalance != TransactionManager.findTransactionByID(transactionID).getOriginatorAgreement()
                         .getBalance()) {
@@ -48,5 +48,18 @@ public class ProcessingTransactions {
             }
         }
         return new Result("Ошибка", ErrorCode.UNKNOWN_COMMAND);
+    }
+    public static void process(Transaction transaction) {
+        if (transaction.getType() == TransactionTypeCode.DEBIT) {
+            transaction.getOriginatorAgreement()
+                    .setBalance(transaction.getOriginatorAgreement().getBalance().subtract(transaction.getTransactionAmount()));
+            transaction.getReceiverAgreement()
+                    .setBalance(transaction.getReceiverAgreement().getBalance().add(transaction.getTransactionAmount()));
+        } else if (transaction.getType() == TransactionTypeCode.CREDIT) {
+            transaction.getReceiverAgreement()
+                    .setBalance(transaction.getReceiverAgreement().getBalance().subtract(transaction.getTransactionAmount()));
+            transaction.getOriginatorAgreement()
+                    .setBalance(transaction.getOriginatorAgreement().getBalance().add(transaction.getTransactionAmount()));
+        }
     }
 }

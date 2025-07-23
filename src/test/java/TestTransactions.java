@@ -6,8 +6,7 @@ import org.example.manager.AgreementManager;
 import org.example.manager.ClientManager;
 import org.example.manager.TransactionManager;
 import org.example.model.Agreement;
-import org.example.transactions.ProcessingOriginalTransaction;
-import org.example.transactions.ProcessingTransactions;
+import org.example.transactions.OriginalTransactionProcessor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +23,7 @@ public class TestTransactions {
     Command commandClientRegister;
     Command commandBalance;
     Command commandAgreementRegister;
-    ProcessingTransactions process = new ProcessingTransactions();
+    OriginalTransactionProcessor process = new OriginalTransactionProcessor();
 
     @BeforeEach
     void setUp() {
