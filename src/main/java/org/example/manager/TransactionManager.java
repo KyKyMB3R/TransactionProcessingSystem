@@ -34,6 +34,10 @@ public class TransactionManager {
                 .toList();
     }
 
+    public static Transaction findTransactionByID(int id) {
+        return transactionStore.get(id);
+    }
+
     public static void clear() {
         transactionStore.clear();
         сounterTransactionId = 1;

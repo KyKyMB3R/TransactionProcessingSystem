@@ -1,10 +1,7 @@
 import org.example.command.*;
-import org.example.core.CommandResult;
 import org.example.core.ErrorCode;
 import org.example.manager.AgreementManager;
 import org.example.manager.ClientManager;
-import org.example.model.Agreement;
-import org.example.model.Client;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

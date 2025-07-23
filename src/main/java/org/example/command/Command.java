@@ -1,8 +1,8 @@
 package org.example.command;
 
-import org.example.core.CommandResult;
+import org.example.core.Result;
 
 
 public interface Command {
-    CommandResult run(String[] args);
+    Result run(String[] args);
 }

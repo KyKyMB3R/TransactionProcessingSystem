@@ -5,16 +5,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ErrorCenter {
-    private static final List<CommandResult> log = new ArrayList<>();
+    private static final List<Result> log = new ArrayList<>();
 
     private ErrorCenter() {
     }
 
-    static void record(CommandResult res) {
+    static void record(Result res) {
         log.add(res);
     }
 
-    public static List<CommandResult> all() {
+    public static List<Result> all() {
         return List.copyOf(log);
     }
 

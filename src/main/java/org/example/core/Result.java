@@ -1,11 +1,11 @@
 package org.example.core;
 
 
-public class CommandResult {
+public class Result {
     private final String message;
     private final ErrorCode code;
 
-    public CommandResult(String message, ErrorCode code) {
+    public Result(String message, ErrorCode code) {
         this.message = message;
         this.code = code;
         ErrorCenter.record(this);

@@ -1,6 +1,6 @@
 package org.example.command;
 
-import org.example.core.CommandResult;
+import org.example.core.Result;
 import org.example.core.ErrorCode;
 import org.example.manager.ClientManager;
 import org.example.model.Client;
@@ -11,14 +11,14 @@ import java.util.stream.Collectors;
 
 public class ClientListCommand implements Command {
     @Override
-    public CommandResult run(String[] args) {
+    public Result run(String[] args) {
         if (args.length != 0) {
-            return new CommandResult("Ошибка: команда client list не принимает аргументы", ErrorCode.ARG_COUNT_MISMATCH);
+            return new Result("Ошибка: команда client list не принимает аргументы", ErrorCode.ARG_COUNT_MISMATCH);
         }
 
         List<Client> clients = ClientManager.getAll();
         if (clients.isEmpty()) {
-            return new CommandResult("Список клиентов пуст", ErrorCode.OK);
+            return new Result("Список клиентов пуст", ErrorCode.OK);
         }
 
         String result = clients.stream()
@@ -26,6 +26,6 @@ public class ClientListCommand implements Command {
                 .map(client -> "ID: " + client.getId() + ", " + client.getFullName())
                 .collect(Collectors.joining("\n"));
 
-        return new CommandResult(result, ErrorCode.OK);
+        return new Result(result, ErrorCode.OK);
     }
 }
