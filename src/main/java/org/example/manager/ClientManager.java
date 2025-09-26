@@ -1,6 +1,5 @@
 package org.example.manager;
 
-import org.example.model.Agreement;
 import org.example.model.Client;
 
 import java.util.*;

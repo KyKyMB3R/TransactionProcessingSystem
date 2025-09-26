@@ -11,7 +11,8 @@ public enum ErrorCode {
     BALANCE_IS_EMPTY(6),
     HAS_AGREEMENT(7),
     TRANSACTION_NOT_FOUND(8),
-    BALANCE_TOO_LOW(9);
+    BALANCE_TOO_LOW(9),
+    BALANCE_POSITIVE(10);
 
     private final int code;
 
