@@ -30,6 +30,10 @@ public class Agreement {
         this.balance = balance;
     }
 
+    public void addBalance(BigDecimal balance) { setBalance(this.balance.add(balance));}
+
+    public void subtractBalance(BigDecimal balance) { setBalance(this.balance.subtract(balance)); }
+
     public String getAllInfo() {
         return "Договор клиента ID: " + clientID + ". Баланс: " + balance;
     }

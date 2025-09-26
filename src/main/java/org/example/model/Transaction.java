@@ -27,6 +27,21 @@ public class Transaction {
         status = TransactionStatusCode.NEW;
     }
 
+    public Transaction(int idOperation, int lastOperationId, TransactionDirectionCode direction, TransactionTypeCode type, Agreement originatorAgreement,
+                       Agreement receiverAgreement, BigDecimal transactionAmount) {
+        this.operationId = idOperation;
+        this.direction = direction;
+        this.type = type;
+        this.originatorAgreement = originatorAgreement;
+        this.receiverAgreement = receiverAgreement;
+        this.transactionAmount = transactionAmount;
+        status = TransactionStatusCode.NEW;
+        this.lastOperationId = lastOperationId;
+    }
+    public int getLastOperationId() {
+        return lastOperationId;
+    }
+
     public Agreement getReceiverAgreement() {
         return receiverAgreement;
     }
